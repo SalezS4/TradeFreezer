@@ -1,0 +1,87 @@
+-- Cria a GUI principal
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "TradeFreezerGUI"
+ScreenGui.ResetOnSpawn = false
+ScreenGui.Parent = game.Players.LocalPlayer:WaitForChild("PlayerGui")
+
+-- Frame principal
+local mainFrame = Instance.new("Frame")
+mainFrame.Size = UDim2.new(0, 200, 0, 120)
+mainFrame.Position = UDim2.new(0.5, -100, 0.5, -60)
+mainFrame.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+mainFrame.BorderSizePixel = 0
+mainFrame.Parent = ScreenGui
+
+-- Borda arredondada
+local mainCorner = Instance.new("UICorner")
+mainCorner.CornerRadius = UDim.new(0, 12)
+mainCorner.Parent = mainFrame
+
+-- Título
+local title = Instance.new("TextLabel")
+title.Text = "Trade Freezer"
+title.Font = Enum.Font.GothamBold
+title.TextSize = 18
+title.TextColor3 = Color3.fromRGB(255, 255, 255)
+title.BackgroundTransparency = 1
+title.Size = UDim2.new(1, 0, 0, 30)
+title.Position = UDim2.new(0, 0, 0, 5)
+title.Parent = mainFrame
+
+-- Bolinha de status
+local statusBall = Instance.new("Frame")
+statusBall.Size = UDim2.new(0, 14, 0, 14)
+statusBall.Position = UDim2.new(0, 10, 0, 40)
+statusBall.BackgroundColor3 = Color3.fromRGB(0, 255, 0) -- Começa como ativo
+statusBall.BorderSizePixel = 0
+statusBall.Parent = mainFrame
+
+local ballCorner = Instance.new("UICorner")
+ballCorner.CornerRadius = UDim.new(1, 0)
+ballCorner.Parent = statusBall
+
+-- Texto do status
+local statusText = Instance.new("TextLabel")
+statusText.Text = "Active"
+statusText.Font = Enum.Font.Gotham
+statusText.TextSize = 14
+statusText.TextColor3 = Color3.fromRGB(255, 255, 255)
+statusText.BackgroundTransparency = 1
+statusText.Position = UDim2.new(0, 30, 0, 38)
+statusText.Size = UDim2.new(1, -30, 0, 20)
+statusText.TextXAlignment = Enum.TextXAlignment.Left
+statusText.Parent = mainFrame
+
+-- Botão
+local activeButton = Instance.new("TextButton")
+activeButton.Text = "Active"
+activeButton.Font = Enum.Font.GothamBold
+activeButton.TextSize = 16
+activeButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+activeButton.BackgroundColor3 = Color3.fromRGB(0, 200, 0)
+activeButton.Size = UDim2.new(1, -20, 0, 30)
+activeButton.Position = UDim2.new(0, 10, 1, -40)
+activeButton.Parent = mainFrame
+
+local buttonCorner = Instance.new("UICorner")
+buttonCorner.CornerRadius = UDim.new(0, 10)
+buttonCorner.Parent = activeButton
+
+-- Alternar estado
+local isActive = true
+
+activeButton.MouseButton1Click:Connect(function()
+	isActive = not isActive
+
+	if isActive then
+		statusText.Text = "Active"
+		statusBall.BackgroundColor3 = Color3.fromRGB(0, 255, 0)
+		activeButton.Text = "Active"
+		activeButton.BackgroundColor3 = Color3.fromRGB(0, 200, 0)
+	else
+		statusText.Text = "Disabled"
+		statusBall.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
+		activeButton.Text = "Disabled"
+		activeButton.BackgroundColor3 = Color3.fromRGB(170, 0, 0)
+	end
+end)
